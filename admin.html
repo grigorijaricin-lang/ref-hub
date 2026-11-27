@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0e0d"><title>REF HUB — Админ-панель</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0e0d;--panel:#141a17;--line:#28332d;--text:#eef4ef;--muted:#91a096;--green:#b7f34a;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{padding:18px max(18px,calc((100vw - 1100px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{font-weight:900;font-size:21px;letter-spacing:1.5px}.logo span{color:var(--green)}main{max-width:1100px;margin:auto;padding:28px 16px 60px}.muted{color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}.hide{display:none!important}h1{font-size:clamp(28px,5vw,40px);margin:8px 0 20px}.eyebrow{color:var(--green);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}button,input,textarea,select{font:inherit}button{border:1px solid var(--line);background:#1a221e;color:var(--text);padding:11px 14px;border-radius:10px;cursor:pointer}button.primary{background:var(--green);color:#10150b;border-color:var(--green);font-weight:750}button.danger{color:var(--red)}input,textarea,select{width:100%;background:#0e1310;border:1px solid var(--line);color:var(--text);padding:12px;border-radius:10px;margin:6px 0 12px}label{font-size:12px;color:var(--muted)}.tabs{display:flex;gap:8px;overflow:auto;margin:20px 0}.tabs button.active{background:var(--green);color:#10150b}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.stat{font-size:28px;font-weight:850;color:var(--green)}.row{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.row:last-child{border:0}.tag{font-size:11px;border-radius:20px;background:#28352b;color:#c9e8a4;padding:5px 8px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px}td,th{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600}.notice{border:1px solid #64572b;background:#242012;color:#e8d99a;padding:12px;border-radius:12px;font-size:13px;line-height:1.5}.actions{display:flex;gap:8px;flex-wrap:wrap}.status{color:var(--green)}#message{white-space:pre-wrap;margin-top:12px;color:var(--green)}footer{text-align:center;color:#66736a;font-size:11px;margin-top:36px}
+</style>
+</head>
+<body>
+<header><div class="logo">REF <span>HUB</span> <small class="muted">/ ADMIN</small></div><div class="actions"><span id="who" class="muted"></span><button id="logout" class="hide">Выйти</button></div></header>
+<main>
+<div class="eyebrow">Закрытая зона управления</div><h1>Админ-панель</h1>
+<section id="login" class="card">
+<h2>Вход администратора</h2><p class="muted">Введи свой email. Мы отправим одноразовую ссылку для входа.</p>
+<label>Email администратора</label><input id="email" type="email" autocomplete="email" value="grigorijaricin@icloud.com">
+<button id="send" class="primary">Отправить ссылку для входа</button><div id="loginmsg" class="muted"></div>
+</section>
+<section id="app" class="hide">
+<div class="notice">Доступ ограничен серверной проверкой email администратора. Не добавляй сюда реальные данные участников до проверки требований к хранению персональных данных.</div>
+<div class="grid">
+<div class="card"><div class="muted">Задания</div><div id="sOffers" class="stat">—</div></div>
+<div class="card"><div class="muted">Участники</div><div id="sParticipants" class="stat">—</div></div>
+<div class="card"><div class="muted">Переходы</div><div id="sClicks" class="stat">—</div></div>
+<div class="card"><div class="muted">Выплаты</div><div id="sPayouts" class="stat">—</div></div>
+</div>
+<nav class="tabs"><button class="active" data-tab="offers">Задания</button><button data-tab="participants">Участники</button><button data-tab="clicks">Переходы</button><button data-tab="payouts">Выплаты</button></nav>
+<section id="offers">
+<div class="card"><h2>Добавить / обновить задание</h2>
+<div class="grid"><div><label>Slug (латиница, уникальный)</label><input id="slug" placeholder="otp-bank"></div><div><label>Партнёр</label><input id="partner" placeholder="ОТП Банк"></div></div>
+<label>Название задания</label><input id="title" placeholder="Оформи карту и выполни условия">
+<label>Описание</label><textarea id="description" rows="3" placeholder="Условия и сроки после проверки партнёра"></textarea>
+<div class="grid"><div><label>Выплата участнику, ₽</label><input id="reward" type="number" min="0" placeholder="500"></div><div><label>Реферальная ссылка</label><input id="refurl" type="url" placeholder="https://..."></div></div>
+<label><input id="published" type="checkbox" style="width:auto"> Опубликовать задание (только после проверки условий)</label><br><button id="saveOffer" class="primary">Сохранить задание</button>
+</div><div id="offersList" class="card"></div>
+</section>
+<section id="participants" class="hide card"><h2>Участники</h2><div id="participantsList" class="tablewrap muted">Загрузка…</div></section>
+<section id="clicks" class="hide card"><h2>Переходы</h2><div id="clicksList" class="tablewrap muted">Загрузка…</div></section>
+<section id="payouts" class="hide card"><h2>Выплаты</h2><p class="muted">Здесь можно менять статус существующих записей. Создание заявок на выплату подключим следующим этапом.</p><div id="payoutsList" class="tablewrap muted">Загрузка…</div></section>
+<div id="message"></div>
+</section>
+<footer>REF HUB · Admin MVP · Доступ только владельцу</footer>
+</main>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+const URL="https://abktfjptrvbkqjobpdbi.supabase.co";
+const KEY="sb_publishable_HTIkCk8SV9YjSTFC9dzQjA_jT53SUUh";
+const API=URL+"/functions/v1/admin-api";
+const supabase=createClient(URL,KEY);
+const $=id=>document.getElementById(id);
+let snapshot={offers:[],participants:[],clicks:[],payouts:[]};
+function msg(s){$("message").textContent=s;setTimeout(()=>$("message").textContent="",5000)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function api(method="GET",body){const {data:{session}}=await supabase.auth.getSession();if(!session)throw new Error("Сессия не найдена. Войди заново.");const r=await fetch(API,{method,headers:{"Authorization":"Bearer "+session.access_token,"apikey":KEY,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});const j=await r.json();if(!r.ok)throw new Error(j.error||"Ошибка API");return j}
+async function refresh(){const d=await api();snapshot=d;$("sOffers").textContent=d.offers.length;$("sParticipants").textContent=d.participants.length;$("sClicks").textContent=d.clicks.length;$("sPayouts").textContent=d.payouts.length;
+$("offersList").innerHTML="<h3>Список заданий</h3>"+(d.offers.length?d.offers.map(o=>'<div class="row"><div><b>'+esc(o.partner_name)+" · "+esc(o.title)+'</b><div class="muted">'+esc(o.slug)+" · "+(o.participant_reward_rub??"—")+' ₽ · '+(o.is_published?"Опубликовано":"Черновик")+'</div></div><button data-edit="'+esc(o.slug)+'">Изменить</button></div>').join(""):"<p class=muted>Заданий пока нет.</p>");
+$("participantsList").innerHTML=table(["ID","Telegram","Статус","Создан"],d.participants.map(p=>[p.public_id,p.telegram_username,p.status,new Date(p.created_at).toLocaleString("ru-RU")]));
+$("clicksList").innerHTML=table(["Участник","Задание ID","Событие","Дата"],d.clicks.map(c=>[c.participant_id,c.offer_id,c.event_type,new Date(c.occurred_at).toLocaleString("ru-RU")]));
+$("payoutsList").innerHTML=table(["ID","Участник","Сумма","Статус","Действие"],d.payouts.map(p=>[p.id,p.participant_id,p.amount_rub+" ₽",p.status,'<select data-status="'+p.id+'"><option value="pending">Ожидает</option><option value="approved">Одобрена</option><option value="paid">Выплачена</option><option value="rejected">Отклонена</option></select>']));
+d.payouts.forEach(p=>{const s=document.querySelector('[data-status="'+p.id+'"]');if(s){s.value=p.status;s.addEventListener("change",async()=>{try{await api("POST",{action:"set_payout_status",id:p.id,status:s.value});msg("Статус выплаты обновлён");await refresh()}catch(e){msg(e.message)}})}});
+document.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>{const o=d.offers.find(x=>x.slug===b.dataset.edit);$("slug").value=o.slug;$("partner").value=o.partner_name;$("title").value=o.title;$("description").value=o.description;$("reward").value=o.participant_reward_rub??"";$("refurl").value=o.partner_referral_url??"";$("published").checked=o.is_published;window.scrollTo({top:0,behavior:"smooth"})}));
+}
+function table(headers,rows){return rows.length?'<table><thead><tr>'+headers.map(h=>"<th>"+esc(h)+"</th>").join("")+'</tr></thead><tbody>'+rows.map(row=>"<tr>"+row.map(v=>"<td>"+(String(v).startsWith("<select")?v:esc(v))+"</td>").join("")+"</tr>").join("")+"</tbody></table>':"<p class=muted>Пока нет записей.</p>"}
+async function showSession(session){if(!session){$("login").classList.remove("hide");$("app").classList.add("hide");$("logout").classList.add("hide");$("who").textContent="";return}
+$("login").classList.add("hide");$("app").classList.remove("hide");$("logout").classList.remove("hide");$("who").textContent=session.user.email;
+try{await refresh()}catch(e){msg(e.message);if(String(e.message).includes("Forbidden"))await supabase.auth.signOut()}}
+$("send").onclick=async()=>{const email=$("email").value.trim();if(email.toLowerCase()!=="grigorijaricin@icloud.com"){ $("loginmsg").textContent="Этот email не разрешён.";return}
+const {error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:"https://grigorijaricin-lang.github.io/ref-hub/admin.html"}});$("loginmsg").textContent=error?error.message:"Ссылка отправлена. Открой письмо на этом устройстве."};
+$("logout").onclick=async()=>{await supabase.auth.signOut();location.reload()};
+$("saveOffer").onclick=async()=>{try{await api("POST",{action:"save_offer",slug:$("slug").value,partner_name:$("partner").value,title:$("title").value,description:$("description").value,participant_reward_rub:$("reward").value===""?null:Number($("reward").value),partner_referral_url:$("refurl").value,is_published:$("published").checked});msg("Задание сохранено");await refresh()}catch(e){msg(e.message)}};
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));["offers","participants","clicks","payouts"].forEach(id=>$(id).classList.toggle("hide",id!==b.dataset.tab))});
+supabase.auth.onAuthStateChange((_event,session)=>{showSession(session)});
+const {data:{session}}=await supabase.auth.getSession();await showSession(session);
+</script>
+</body></html>
