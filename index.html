@@ -1,69 +1,132 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0e0d">
+<meta name="description" content="REF HUB — реферальные задания и вознаграждения за выполнение условий.">
 <title>REF HUB — задания для заработка</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#0b0e0d;--panel:#141a17;--panel2:#1a221e;--line:#28332d;--text:#eef4ef;--muted:#91a096;--green:#b7f34a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{position:sticky;top:0;z-index:2;background:#0b0e0df0;border-bottom:1px solid var(--line);padding:18px max(18px,calc((100vw - 980px)/2));display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:21px;font-weight:900;letter-spacing:1.8px}.logo span{color:var(--green)}.mode{font-size:10px;color:var(--green);border:1px solid #536c2b;padding:6px 9px;border-radius:20px}
-main{max-width:980px;margin:auto;padding:28px 16px 60px}.eyebrow{color:var(--green);font-size:11px;letter-spacing:1.7px;text-transform:uppercase}
-h1{font-size:clamp(30px,6vw,48px);line-height:1.05;letter-spacing:-1.3px;margin:12px 0}p{color:var(--muted);line-height:1.6}.notice{border:1px solid #64572b;background:#242012;color:#e8d99a;padding:13px 15px;border-radius:13px;font-size:12px;line-height:1.55;margin:22px 0}
-.tabs{display:flex;gap:8px;overflow:auto;margin:24px 0}.tabs button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:12px 16px;border-radius:12px;font-weight:650;white-space:nowrap;cursor:pointer}.tabs button.active,.btn.primary{background:var(--green);color:#10150b;border-color:var(--green)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:19px}.card h2,.card h3{margin:10px 0}.amount{font-size:29px;font-weight:850;color:var(--green);margin:14px 0}.pill{font-size:10px;padding:5px 8px;border-radius:20px;background:#28352b;color:#c9e8a4;display:inline-block}.muted{color:var(--muted);font-size:13px}.btn{display:inline-block;text-align:center;text-decoration:none}.btn:disabled{opacity:.55;cursor:not-allowed}.stat{font-size:25px;font-weight:850}.row{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}.row:last-child{border:0}.hide{display:none!important}.section-title{font-size:22px;margin:0 0 15px}footer{margin-top:42px;text-align:center;color:#66736a;font-size:11px}
+:root{color-scheme:dark;--bg:#0b0e0d;--panel:#141a17;--panel2:#1a221e;--line:#28332d;--text:#eef4ef;--muted:#91a096;--green:#b7f34a;--gold:#d9bd69}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0b0e0df2;border-bottom:1px solid var(--line);padding:15px max(18px,calc((100vw - 980px)/2));display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(14px)}
+.logo{font-size:21px;font-weight:900;letter-spacing:1.8px}.logo span{color:var(--green)}
+.mode{font-size:10px;color:var(--gold);border:1px solid #64572b;padding:6px 9px;border-radius:20px;white-space:nowrap}
+main{max-width:980px;margin:auto;padding:30px 16px 70px}
+.eyebrow{color:var(--green);font-size:11px;letter-spacing:1.7px;text-transform:uppercase}
+h1{font-size:clamp(34px,7vw,54px);line-height:1.02;letter-spacing:-1.7px;margin:13px 0 15px}
+h1 span{color:var(--green)}
+.lead{max-width:650px;color:var(--muted);line-height:1.65;font-size:16px}
+.notice{border:1px solid #64572b;background:#242012;color:#e8d99a;padding:13px 15px;border-radius:13px;font-size:12px;line-height:1.6;margin:23px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:34px 0 15px}
+.section-title{font-size:22px;margin:0}
+.small-muted{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:13px}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:20px}
+.bank-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bank-mark{width:42px;height:42px;border-radius:13px;background:#202a23;border:1px solid #354438;display:grid;place-items:center;font-weight:900;color:var(--green);font-size:14px}
+.pill{font-size:10px;padding:5px 8px;border-radius:20px;background:#28352b;color:#c9e8a4;display:inline-block;letter-spacing:.4px}
+.card h2{font-size:20px;margin:16px 0 8px}
+.card p{color:var(--muted);line-height:1.6;font-size:13px;margin:0}
+.amount{font-size:32px;font-weight:850;color:var(--green);margin:18px 0 3px}
+.amount-caption{font-size:11px;color:var(--muted)}
+.btn{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:13px 16px;border-radius:12px;font-weight:700;cursor:pointer;margin-top:17px}
+.btn.primary{background:var(--green);color:#10150b;border-color:var(--green)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}
+.step-num{font-size:11px;color:var(--green);font-weight:800;letter-spacing:1px}
+.step b{display:block;margin:8px 0 5px;font-size:14px}
+.step p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+.faq{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line);padding:16px 2px}
+summary{cursor:pointer;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary:after{content:"+";color:var(--green);font-size:20px;line-height:16px}
+details[open] summary:after{content:"−"}
+details p{color:var(--muted);font-size:13px;line-height:1.65;margin:12px 22px 0 0}
+footer{margin-top:45px;padding-top:20px;border-top:1px solid var(--line);text-align:center;color:#66736a;font-size:11px;line-height:1.7}
+.modal-backdrop{position:fixed;inset:0;z-index:10;background:#000b;display:none;align-items:end;justify-content:center;padding:12px}
+.modal-backdrop.open{display:flex}
+.modal{width:min(100%,560px);max-height:85vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.close{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;width:38px;height:38px;font-size:20px}
+.modal h2{margin:18px 0 8px}.modal p,.modal li{color:var(--muted);font-size:13px;line-height:1.65}
+.modal ul{padding-left:19px}
+.modal-note{background:#242012;border:1px solid #64572b;color:#e8d99a;border-radius:12px;padding:12px;font-size:12px;line-height:1.6;margin-top:16px}
+@media(max-width:620px){main{padding-top:24px}.steps{grid-template-columns:1fr}.step{display:grid;grid-template-columns:30px 1fr;column-gap:8px}.step-num{grid-row:span 2}.step b{margin:0 0 4px}.mode{font-size:9px}.section-head{align-items:start;flex-direction:column}}
 </style>
 </head>
 <body>
 <header><div class="logo">REF <span>HUB</span></div><div class="mode">ДЕМО · НЕ ДЛЯ РЕАЛЬНЫХ ЗАЯВОК</div></header>
 <main>
-<div class="eyebrow">Твой кабинет заданий</div>
-<h1>Выбирай задания.<br>Выполняй. Получай выплату.</h1>
-<p>REF HUB собирает реферальные задания в одном месте. Выбирай только те предложения, которые тебе подходят.</p>
-<div class="notice"><b>Тестовая версия.</b> Предложения и суммы демонстрационные. Кнопки не открывают банковские сайты и не создают заявки. Переход в демо фиксируется только в этом браузере. Не вводи личные данные.</div>
-<nav class="tabs" aria-label="Разделы">
-<button class="active" data-tab="catalog">Задания</button><button data-tab="profile">Мой кабинет</button>
-</nav>
-<section id="catalog">
-<h2 class="section-title">Доступные задания</h2>
-<div class="grid" id="tasks"></div>
-</section>
-<section id="profile" class="hide">
-<div class="card" style="margin-bottom:13px"><div class="eyebrow">Демо-участник</div><h2 id="profileName">Гость</h2><div class="muted">Тестовый ID: <b id="profileId">не создан</b></div></div>
-<div class="grid">
-<div class="card"><div class="muted">Тестовые переходы</div><div class="stat" id="clickCount">0</div></div>
-<div class="card"><div class="muted">Начислено</div><div class="stat">0 ₽</div></div>
-</div>
-<div class="card" style="margin-top:13px"><h3>История действий</h3><div id="myClicks" class="muted">Пока нет действий.</div></div>
-</section>
-<footer>REF HUB · MVP preview · Демоданные хранятся только в этом браузере</footer>
-</main>
-<script>
-const offers=[
-{id:"otp",name:"ОТП Банк",pay:700,desc:"Оформи продукт и соверши покупку на любую сумму. Выплата REF HUB — в течение 3 дней после подтверждения выполнения условий."},
-{id:"alfa",name:"Альфа-Банк",pay:700,desc:"Оформи продукт и соверши покупку на любую сумму. Выплата REF HUB — в течение 3 дней после подтверждения выполнения условий."},
+<div class="eyebrow">Реферальные задания</div>
+<h1>Выполняй задания.<br><span>Получай вознаграждение.</span></h1>
+<p class="lead">Собрали предложения партнёров в одном месте. Выбирай подходящие задания, заранее изучай условия и участвуй только если тебе это действительно нужно.</p>
+<div class="notice"><b>Сейчас это демонстрационная версия.</b> Банковские переходы, регистрация и выплаты пока не подключены. Мы уточняем у партнёров правила размещения и подтверждения заданий. Не отправляй сюда личные или банковские данные.</div>
 
-];
-const read=(k,d)=>{try{return JSON.parse(localStorage.getItem("rh_demo_"+k))??d}catch{return d}};
-const write=(k,v)=>localStorage.setItem("rh_demo_"+k,JSON.stringify(v));
-let user=read("user",null), clicks=read("clicks",[]);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function render(){
-document.querySelector("#tasks").innerHTML=offers.map(o=>'<article class="card"><span class="pill">ДЕМО · ЧЕРНОВИК</span><h3>'+esc(o.name)+'</h3><div class="muted">'+esc(o.desc)+'</div><div class="amount">'+o.pay+' ₽</div><button class="btn primary" data-offer="'+o.id+'">Проверить задание</button></article>').join("");
-document.querySelectorAll("[data-offer]").forEach(b=>b.addEventListener("click",()=>record(b.dataset.offer)));
-document.querySelector("#profileName").textContent=user?"Демо-участник":"Гость";
-document.querySelector("#profileId").textContent=user?user.id:"не создан";
-document.querySelector("#clickCount").textContent=clicks.length;
-document.querySelector("#myClicks").innerHTML=clicks.length?clicks.map(c=>'<div class="row"><div><b>'+esc(c.name)+'</b><div class="muted">'+new Date(c.date).toLocaleString("ru-RU")+'</div></div><span class="pill">Клик в демо</span></div>').join(""):"Пока нет действий.";
-}
-function record(id){
-const offer=offers.find(x=>x.id===id);if(!offer)return;
-if(!user){user={id:"DEMO-"+Math.random().toString(36).slice(2,8).toUpperCase()};write("user",user)}
-clicks.unshift({id:offer.id,name:offer.name,date:new Date().toISOString()});write("clicks",clicks);render();
-alert("Демо-клик записан только в этом браузере. Заявка в банк не отправлялась, вознаграждение не начислялось.");
-}
-document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b));document.querySelector("#catalog").classList.toggle("hide",b.dataset.tab!=="catalog");document.querySelector("#profile").classList.toggle("hide",b.dataset.tab!=="profile");render()}));
-render();
+<div class="section-head"><h2 class="section-title">Доступные задания</h2><span class="small-muted">2 предложения · демо</span></div>
+<section class="grid" id="tasks" aria-label="Список заданий">
+<article class="card">
+<div class="bank-top"><div class="bank-mark">ОТП</div><span class="pill">ДЕМО · ЧЕРНОВИК</span></div>
+<h2>ОТП Банк</h2><p>Оформление продукта и покупка на любую сумму — по условиям, сообщённым владельцем проекта. Актуальные правила и разрешение на публичное размещение ещё уточняются.</p>
+<div class="amount">700 ₽</div><div class="amount-caption">планируемое вознаграждение REF HUB</div>
+<button class="btn primary" data-details="otp">Посмотреть условия</button>
+</article>
+<article class="card">
+<div class="bank-top"><div class="bank-mark">A</div><span class="pill">ДЕМО · ЧЕРНОВИК</span></div>
+<h2>Альфа-Банк</h2><p>Оформление продукта и покупка на любую сумму — по условиям, сообщённым владельцем проекта. Актуальные правила и разрешение на публичное размещение ещё уточняются.</p>
+<div class="amount">700 ₽</div><div class="amount-caption">планируемое вознаграждение REF HUB</div>
+<button class="btn primary" data-details="alfa">Посмотреть условия</button>
+</article>
+</section>
+
+<div class="section-head"><h2 class="section-title">Как это будет работать</h2></div>
+<section class="steps">
+<div class="step"><div class="step-num">01</div><div><b>Выбери задание</b><p>Изучи требования и убедись, что предложение тебе подходит.</p></div></div>
+<div class="step"><div class="step-num">02</div><div><b>Выполни условия партнёра</b><p>Перейди по разрешённой партнёрской ссылке и выполни условия банка.</p></div></div>
+<div class="step"><div class="step-num">03</div><div><b>Подтверждение и выплата</b><p>После проверки выполнения условий REF HUB сможет оформить выплату по правилам задания.</p></div></div>
+</section>
+
+<div class="section-head"><h2 class="section-title">Вопросы и ответы</h2></div>
+<section class="faq">
+<details><summary>Нужно ли регистрироваться заранее?</summary><p>В текущей демоверсии регистрация не нужна. Целевой сценарий — не запрашивать данные до выполнения задания. Если для подтверждения и выплаты понадобится контакт, запросим только необходимое на соответствующем этапе.</p></details>
+<details><summary>Откуда берётся вознаграждение?</summary><p>Вознаграждение участнику выплачивает REF HUB. Оно отдельно от возможного бонуса, который банк может начислить своему клиенту. До запуска должны быть подтверждены экономика задания, правила партнёра и резерв на выплаты.</p></details>
+<details><summary>Когда выплачиваются 700 ₽?</summary><p>Планируемый срок — до 3 дней после подтверждения выполнения условий. Сам переход по ссылке или получение карты не считается подтверждением. Финальный порядок зависит от доступной отчётности партнёра.</p></details>
+<details><summary>Нужно ли отправлять фото карты?</summary><p>Нет. REF HUB не должен запрашивать номер карты, срок действия, CVV, пароли или коды из SMS. Способ подтверждения будет выбран после согласования с партнёрами.</p></details>
+<details><summary>Почему задания пока недоступны?</summary><p>Мы проверяем, какие партнёрские ссылки разрешено публично размещать и какие статусы выполнения партнёр может показывать в кабинете. До этой проверки кнопки не ведут в банк.</p></details>
+</section>
+
+<footer>REF HUB · Демонстрационная версия<br>Условия, ссылки и выплаты станут доступны после проверки партнёрских правил и запуска необходимых механизмов.</footer>
+</main>
+
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal">
+<div class="modal-head"><span class="eyebrow">Информация о задании</span><button class="close" id="closeModal" aria-label="Закрыть">×</button></div>
+<h2 id="modalTitle">Задание</h2>
+<p id="modalIntro"></p>
+<ul><li>Оформить продукт партнёра.</li><li>Совершить покупку на любую сумму — согласно текущей информации владельца проекта.</li><li>Дождаться подтверждения выполнения условий.</li></ul>
+<div class="modal-note">Планируемое вознаграждение REF HUB — <b>700 ₽</b>. Срок — до 3 дней после подтверждения выполнения. Сейчас это только описание будущего задания: ссылка и реальная заявка ещё не подключены.</div>
+<button class="btn" id="modalDone">Понятно</button>
+</div>
+</div>
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+const modal=document.getElementById("modal");
+const details={
+otp:{title:"ОТП Банк",intro:"Предложение пока находится на проверке. Владелец проекта уточняет у банка формат партнёрской программы, разрешённые каналы размещения и доступность статистики по выполненным действиям."},
+alfa:{title:"Альфа-Банк",intro:"Предложение пока находится на проверке. Владелец проекта уточняет формат партнёрского кабинета, статусы заявок и разрешённые каналы публичного размещения."}
+};
+function openDetails(id){const item=details[id];if(!item)return;document.getElementById("modalTitle").textContent=item.title;document.getElementById("modalIntro").textContent=item.intro;modal.classList.add("open");if(tg?.BackButton){tg.BackButton.show();tg.BackButton.onClick(closeDetails)}}
+function closeDetails(){modal.classList.remove("open");if(tg?.BackButton)tg.BackButton.hide()}
+document.querySelectorAll("[data-details]").forEach(button=>button.addEventListener("click",()=>openDetails(button.dataset.details)));
+document.getElementById("closeModal").addEventListener("click",closeDetails);
+document.getElementById("modalDone").addEventListener("click",closeDetails);
+modal.addEventListener("click",event=>{if(event.target===modal)closeDetails()});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeDetails()});
 </script>
-</body></html>
+</body>
+</html>
