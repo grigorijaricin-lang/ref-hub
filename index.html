@@ -43,7 +43,7 @@ h1{font-size:clamp(30px,6vw,48px);line-height:1.05;letter-spacing:-1.3px;margin:
 const offers=[
 {id:"otp",name:"ОТП Банк",pay:700,desc:"Оформи продукт и соверши покупку на любую сумму. Выплата REF HUB — в течение 3 дней после подтверждения выполнения условий."},
 {id:"alfa",name:"Альфа-Банк",pay:700,desc:"Оформи продукт и соверши покупку на любую сумму. Выплата REF HUB — в течение 3 дней после подтверждения выполнения условий."},
-{id:"tbank",name:"Т-Банк",pay:700,desc:"Оформи продукт и соверши покупку на любую сумму. Выплата REF HUB — в течение 3 дней после подтверждения выполнения условий."}
+
 ];
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem("rh_demo_"+k))??d}catch{return d}};
 const write=(k,v)=>localStorage.setItem("rh_demo_"+k,JSON.stringify(v));
