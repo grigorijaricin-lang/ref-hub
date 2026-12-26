@@ -57,6 +57,7 @@ async function refresh(){
  else $('#retry').hidden=false}
 }
 function btn(parent,title,fn,cls=''){let b=document.createElement('button');b.textContent=title;b.onclick=fn;b.className=cls;parent.append(b);return b}
+let selectedRound=null
 function draw(){
  let list=$('section'),footer=$('footer'),s=state
  list.replaceChildren();footer.replaceChildren()
@@ -71,9 +72,10 @@ function draw(){
  $('#count').textContent='Найдено '+rows.length+(s.closed?' · Ввод закрыт':'')
  if(s.admin&&(page===2||s.closed)){
  btn(footer,s.closed?'Начать инвентаризацию':'Завершить инвентаризацию',async()=>{if(confirm('Подтвердить действие?'))try{await call({action:s.closed?'open':'close',r:s.r});await refresh()}catch(e){note(e.message)}},'primary')
- if(s.r){let sel=document.createElement('select');s.history.forEach(x=>sel.add(new Option(x.day+' №'+x.id,x.id)));sel.style='width:100%;max-width:100%;margin-bottom:8px';footer.append('Выбери пересчёт',sel)
+ if(s.r){let sel=document.createElement('select');s.history.forEach(x=>sel.add(new Option(x.day+' №'+x.id+(x.closed?' · Завершён':' · Открыт'),x.id)));sel.style='width:100%;max-width:100%;margin-bottom:8px';footer.append('Выбери пересчёт',sel)
  let fallback=document.createElement('div')
- sel.onchange=()=>fallback.replaceChildren()
+ if(s.history.some(x=>x.id===selectedRound))sel.value=String(selectedRound)
+ sel.onchange=()=>{selectedRound=+sel.value;fallback.replaceChildren()}
  for(let ext of ['xls','docx']){
  let title=ext==='xls'?'Товары · XLS':'Заготовки · DOCX'
  let button=btn(footer,title,async()=>{
@@ -91,6 +93,27 @@ function draw(){
  },'primary')
  }
  footer.append(fallback)
+ if(page===2){
+ const remove=btn(footer,'Удалить пересчёт',async()=>{
+ const target=s.history.find(x=>x.id===+sel.value)
+ if(!target?.closed)return
+ if(!confirm('Удалить инвентаризацию №'+target.id+' от '+target.day+'?\\nЗаписей: '+target.n+'. Восстановить их будет нельзя.'))return
+ remove.disabled=true;sel.disabled=true
+ try{
+ const result=await call({action:'deleteRound',r:s.r,target:target.id,confirmId:target.id})
+ if(result.deleted!==target.id)throw Error('Проверь список пересчётов')
+ selectedRound=null;fallback.replaceChildren();note('Удалена инвентаризация №'+target.id)
+ }catch(e){note(e.message)}
+ finally{await refresh();remove.disabled=false;sel.disabled=false}
+ })
+ remove.style='width:100%;margin:8px 0 16px'
+ function syncRemove(){
+ const x=s.history.find(x=>x.id===+sel.value)
+ remove.hidden=!x?.closed
+ if(x)remove.textContent='Удалить инвентаризацию №'+x.id
+ }
+ sel.addEventListener('change',syncRemove);syncRemove()
+ }
  }
  if(page===2)btn(footer,'Подключить Telegram',async()=>{if(confirm('Обновить имя, описание, команды, кнопку и вебхук @refhubbbot?'))try{note((await call({action:'telegram'})).message)}catch{note('Проверь токен и повтори подключение')}})
  $('main h1').after(footer)
