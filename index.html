@@ -132,7 +132,8 @@ function edit(x){
  entry={action:'save',r:state.r,k:x.k,id:x.id||crypto.randomUUID(),rev:x.rev}
  $('#label').textContent=name;$('#err').textContent=x.id?'Введите 0, чтобы убрать запись':''
  unit.replaceChildren();unit.add(new Option(u,'1'));if(['кг','л'].includes(u))unit.add(new Option(u==='кг'?'г':'мл','1000'))
- a.value=x.id?x.q/1000:'';dlg.showModal();a.focus();a.select();remember()
+ unit.value=u==='кг'?'1000':'1'
+ a.value=x.id?(u==='кг'?x.q:x.q/1000):'';dlg.showModal();a.focus();a.select();remember()
  let prev=$('#showReport');if(prev)prev.remove()
  if(state.admin&&state.rows.some(t=>t.k===x.k)){
  let link=btn(dlg,'Кто добавил',()=>report(x.k,null));link.id='showReport'
