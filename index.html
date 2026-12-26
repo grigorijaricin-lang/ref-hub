@@ -1,132 +1,106 @@
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0e0d">
-<meta name="description" content="REF HUB — реферальные задания и вознаграждения за выполнение условий.">
-<title>REF HUB — задания для заработка</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NUAR INVENTORY</title>
 <style>
-:root{color-scheme:dark;--bg:#0b0e0d;--panel:#141a17;--panel2:#1a221e;--line:#28332d;--text:#eef4ef;--muted:#91a096;--green:#b7f34a;--gold:#d9bd69}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{position:sticky;top:0;z-index:5;background:#0b0e0df2;border-bottom:1px solid var(--line);padding:15px max(18px,calc((100vw - 980px)/2));display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(14px)}
-.logo{font-size:21px;font-weight:900;letter-spacing:1.8px}.logo span{color:var(--green)}
-.mode{font-size:10px;color:var(--gold);border:1px solid #64572b;padding:6px 9px;border-radius:20px;white-space:nowrap}
-main{max-width:980px;margin:auto;padding:30px 16px 70px}
-.eyebrow{color:var(--green);font-size:11px;letter-spacing:1.7px;text-transform:uppercase}
-h1{font-size:clamp(34px,7vw,54px);line-height:1.02;letter-spacing:-1.7px;margin:13px 0 15px}
-h1 span{color:var(--green)}
-.lead{max-width:650px;color:var(--muted);line-height:1.65;font-size:16px}
-.notice{border:1px solid #64572b;background:#242012;color:#e8d99a;padding:13px 15px;border-radius:13px;font-size:12px;line-height:1.6;margin:23px 0}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:34px 0 15px}
-.section-title{font-size:22px;margin:0}
-.small-muted{font-size:12px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:13px}
-.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:20px}
-.bank-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.bank-mark{width:42px;height:42px;border-radius:13px;background:#202a23;border:1px solid #354438;display:grid;place-items:center;font-weight:900;color:var(--green);font-size:14px}
-.pill{font-size:10px;padding:5px 8px;border-radius:20px;background:#28352b;color:#c9e8a4;display:inline-block;letter-spacing:.4px}
-.card h2{font-size:20px;margin:16px 0 8px}
-.card p{color:var(--muted);line-height:1.6;font-size:13px;margin:0}
-.amount{font-size:32px;font-weight:850;color:var(--green);margin:18px 0 3px}
-.amount-caption{font-size:11px;color:var(--muted)}
-.btn{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:13px 16px;border-radius:12px;font-weight:700;cursor:pointer;margin-top:17px}
-.btn.primary{background:var(--green);color:#10150b;border-color:var(--green)}
-.btn:disabled{opacity:.55;cursor:not-allowed}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}
-.step-num{font-size:11px;color:var(--green);font-weight:800;letter-spacing:1px}
-.step b{display:block;margin:8px 0 5px;font-size:14px}
-.step p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
-.faq{border-top:1px solid var(--line)}
-details{border-bottom:1px solid var(--line);padding:16px 2px}
-summary{cursor:pointer;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary:after{content:"+";color:var(--green);font-size:20px;line-height:16px}
-details[open] summary:after{content:"−"}
-details p{color:var(--muted);font-size:13px;line-height:1.65;margin:12px 22px 0 0}
-footer{margin-top:45px;padding-top:20px;border-top:1px solid var(--line);text-align:center;color:#66736a;font-size:11px;line-height:1.7}
-.modal-backdrop{position:fixed;inset:0;z-index:10;background:#000b;display:none;align-items:end;justify-content:center;padding:12px}
-.modal-backdrop.open{display:flex}
-.modal{width:min(100%,560px);max-height:85vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}
-.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.close{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;width:38px;height:38px;font-size:20px}
-.modal h2{margin:18px 0 8px}.modal p,.modal li{color:var(--muted);font-size:13px;line-height:1.65}
-.modal ul{padding-left:19px}
-.modal-note{background:#242012;border:1px solid #64572b;color:#e8d99a;border-radius:12px;padding:12px;font-size:12px;line-height:1.6;margin-top:16px}
-@media(max-width:620px){main{padding-top:24px}.steps{grid-template-columns:1fr}.step{display:grid;grid-template-columns:30px 1fr;column-gap:8px}.step-num{grid-row:span 2}.step b{margin:0 0 4px}.mode{font-size:9px}.section-head{align-items:start;flex-direction:column}}
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 18px 90px;max-width:560px;background:#f3f4ee;color:#192f27;font:16px system-ui}header,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-weight:900;letter-spacing:2px;margin-bottom:26px}small,aside{font-size:13px;color:#51655c;letter-spacing:0;font-weight:500}h1{font-size:29px;letter-spacing:-1px;margin:12px 0}button,input,select{font:inherit;border:0;border-radius:13px;padding:14px;background:white;color:inherit;min-width:0}button{cursor:pointer;font-weight:600}button:disabled{opacity:.5}input{width:100%;margin:12px 0}button.active,.primary{background:#153f32;color:white}.primary{width:100%;margin:8px 0;background:#c4ef79;color:#142d20}.row{display:block;width:100%;border-radius:0;border-bottom:1px solid #e7ebe3;text-align:left;padding:14px;background:white}.row small{display:block;margin-top:4px}section{border-radius:16px;overflow:hidden;margin:10px 0}dialog{border:none;border-radius:22px;width:min(92%,460px);color:inherit}dialog::backdrop{background:#13251fc0}#msg{position:fixed;bottom:15px;left:5%;width:90%;text-align:center;background:#17382f;color:white;border-radius:14px;z-index:10}#msg:not(:empty){padding:14px}nav button{flex:1;padding:12px 4px}#err{color:#ae3422}select{max-width:62%}
+body{background:#fff;color:#101010;padding:20px 20px 80px;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header{letter-spacing:-1.6px;font-size:26px;justify-content:flex-start;border-bottom:1px solid #111;padding-bottom:16px;margin-bottom:14px}
+header small{font-size:10px;font-weight:700;letter-spacing:1.6px;color:black}header aside{margin-left:auto;text-align:right;font-size:11px}
+small,aside{color:#626262}body>aside{font-size:12px;margin-bottom:20px}
+nav{background:#f3f3f3;padding:4px;border-radius:12px}nav button{background:transparent;font-size:14px;border-radius:9px}
+button.active,.primary,#msg{background:#101010;color:white}button:active{opacity:.68}
+h1{font-size:30px;letter-spacing:-1.2px;margin:26px 0 16px}
+#filters{justify-content:flex-start;gap:8px}#filters button{font-size:14px;border:1px solid #ddd;border-radius:30px;padding:10px 19px}#filters .active{border-color:black}
+input,select{background:#f5f5f5;border:1px solid #eee;border-radius:12px;accent-color:black;outline-color:black}
+#search{padding-left:45px;background:#f5f5f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='21' fill='none' stroke='black' stroke-width='1.7'%3E%3Ccircle cx='9' cy='9' r='6.3'/%3E%3Cpath d='M14 14l5 5'/%3E%3C/svg%3E") no-repeat 14px center}
+#count{font-size:12px;font-variant-numeric:tabular-nums;margin:4px 0 12px}
+section{border-top:1px solid #ddd;border-radius:0}.row{position:relative;padding:16px 42px 16px 0;border-color:#e6e6e6;line-height:1.3}
+.row small{font-size:12px}.add:after{content:'+';position:absolute;right:2px;top:50%;transform:translateY(-50%);font:22px/32px Arial;text-align:center;width:32px;border-radius:50%;background:#f3f3f3}
+dialog{color:black;padding:22px}dialog::backdrop{background:#0007}#amount{font-size:24px}#err{color:#222}footer button{border:1px solid #ccc}
 </style>
-</head>
-<body>
-<header><div class="logo">REF <span>HUB</span></div><div class="mode">ДЕМО · НЕ ДЛЯ РЕАЛЬНЫХ ЗАЯВОК</div></header>
-<main>
-<div class="eyebrow">Реферальные задания</div>
-<h1>Выполняй задания.<br><span>Получай вознаграждение.</span></h1>
-<p class="lead">Собрали предложения партнёров в одном месте. Выбирай подходящие задания, заранее изучай условия и участвуй только если тебе это действительно нужно.</p>
-<div class="notice"><b>Сейчас это демонстрационная версия.</b> Банковские переходы, регистрация и выплаты пока не подключены. Мы уточняем у партнёров правила размещения и подтверждения заданий. Не отправляй сюда личные или банковские данные.</div>
-
-<div class="section-head"><h2 class="section-title">Доступные задания</h2><span class="small-muted">2 предложения · демо</span></div>
-<section class="grid" id="tasks" aria-label="Список заданий">
-<article class="card">
-<div class="bank-top"><div class="bank-mark">ОТП</div><span class="pill">ДЕМО · ЧЕРНОВИК</span></div>
-<h2>ОТП Банк</h2><p>Оформление продукта и покупка на любую сумму — по условиям, сообщённым владельцем проекта. Актуальные правила и разрешение на публичное размещение ещё уточняются.</p>
-<div class="amount">700 ₽</div><div class="amount-caption">планируемое вознаграждение REF HUB</div>
-<button class="btn primary" data-details="otp">Посмотреть условия</button>
-</article>
-<article class="card">
-<div class="bank-top"><div class="bank-mark">A</div><span class="pill">ДЕМО · ЧЕРНОВИК</span></div>
-<h2>Альфа-Банк</h2><p>Оформление продукта и покупка на любую сумму — по условиям, сообщённым владельцем проекта. Актуальные правила и разрешение на публичное размещение ещё уточняются.</p>
-<div class="amount">700 ₽</div><div class="amount-caption">планируемое вознаграждение REF HUB</div>
-<button class="btn primary" data-details="alfa">Посмотреть условия</button>
-</article>
-</section>
-
-<div class="section-head"><h2 class="section-title">Как это будет работать</h2></div>
-<section class="steps">
-<div class="step"><div class="step-num">01</div><div><b>Выбери задание</b><p>Изучи требования и убедись, что предложение тебе подходит.</p></div></div>
-<div class="step"><div class="step-num">02</div><div><b>Выполни условия партнёра</b><p>Перейди по разрешённой партнёрской ссылке и выполни условия банка.</p></div></div>
-<div class="step"><div class="step-num">03</div><div><b>Подтверждение и выплата</b><p>После проверки выполнения условий REF HUB сможет оформить выплату по правилам задания.</p></div></div>
-</section>
-
-<div class="section-head"><h2 class="section-title">Вопросы и ответы</h2></div>
-<section class="faq">
-<details><summary>Нужно ли регистрироваться заранее?</summary><p>В текущей демоверсии регистрация не нужна. Целевой сценарий — не запрашивать данные до выполнения задания. Если для подтверждения и выплаты понадобится контакт, запросим только необходимое на соответствующем этапе.</p></details>
-<details><summary>Откуда берётся вознаграждение?</summary><p>Вознаграждение участнику выплачивает REF HUB. Оно отдельно от возможного бонуса, который банк может начислить своему клиенту. До запуска должны быть подтверждены экономика задания, правила партнёра и резерв на выплаты.</p></details>
-<details><summary>Когда выплачиваются 700 ₽?</summary><p>Планируемый срок — до 3 дней после подтверждения выполнения условий. Сам переход по ссылке или получение карты не считается подтверждением. Финальный порядок зависит от доступной отчётности партнёра.</p></details>
-<details><summary>Нужно ли отправлять фото карты?</summary><p>Нет. REF HUB не должен запрашивать номер карты, срок действия, CVV, пароли или коды из SMS. Способ подтверждения будет выбран после согласования с партнёрами.</p></details>
-<details><summary>Почему задания пока недоступны?</summary><p>Мы проверяем, какие партнёрские ссылки разрешено публично размещать и какие статусы выполнения партнёр может показывать в кабинете. До этой проверки кнопки не ведут в банк.</p></details>
-</section>
-
-<footer>REF HUB · Демонстрационная версия<br>Условия, ссылки и выплаты станут доступны после проверки партнёрских правил и запуска необходимых механизмов.</footer>
-</main>
-
-<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-<div class="modal">
-<div class="modal-head"><span class="eyebrow">Информация о задании</span><button class="close" id="closeModal" aria-label="Закрыть">×</button></div>
-<h2 id="modalTitle">Задание</h2>
-<p id="modalIntro"></p>
-<ul><li>Оформить продукт партнёра.</li><li>Совершить покупку на любую сумму — согласно текущей информации владельца проекта.</li><li>Дождаться подтверждения выполнения условий.</li></ul>
-<div class="modal-note">Планируемое вознаграждение REF HUB — <b>700 ₽</b>. Срок — до 3 дней после подтверждения выполнения. Сейчас это только описание будущего задания: ссылка и реальная заявка ещё не подключены.</div>
-<button class="btn" id="modalDone">Понятно</button>
-</div>
-</div>
-<script>
-const tg=window.Telegram?.WebApp;
-if(tg){tg.ready();tg.expand();}
-const modal=document.getElementById("modal");
-const details={
-otp:{title:"ОТП Банк",intro:"Предложение пока находится на проверке. Владелец проекта уточняет у банка формат партнёрской программы, разрешённые каналы размещения и доступность статистики по выполненным действиям."},
-alfa:{title:"Альфа-Банк",intro:"Предложение пока находится на проверке. Владелец проекта уточняет формат партнёрского кабинета, статусы заявок и разрешённые каналы публичного размещения."}
-};
-function openDetails(id){const item=details[id];if(!item)return;document.getElementById("modalTitle").textContent=item.title;document.getElementById("modalIntro").textContent=item.intro;modal.classList.add("open");if(tg?.BackButton){tg.BackButton.show();tg.BackButton.onClick(closeDetails)}}
-function closeDetails(){modal.classList.remove("open");if(tg?.BackButton)tg.BackButton.hide()}
-document.querySelectorAll("[data-details]").forEach(button=>button.addEventListener("click",()=>openDetails(button.dataset.details)));
-document.getElementById("closeModal").addEventListener("click",closeDetails);
-document.getElementById("modalDone").addEventListener("click",closeDetails);
-modal.addEventListener("click",event=>{if(event.target===modal)closeDetails()});
-document.addEventListener("keydown",event=>{if(event.key==="Escape")closeDetails()});
-</script>
-</body>
-</html>
+<header>NUAR <small>INVENTORY</small><aside id="date">Вход</aside></header>
+<div id="login"><h1>Инвентаризация</h1>
+<label>Имя или псевдоним<input id="person" maxlength="32" autocomplete="off"></label>
+<label>Код доступа<input id="pass" type="password" autocomplete="off" autocapitalize="off"></label>
+<button id="enter" class="primary">Войти</button><aside>Код выдаёт ответственный за инвентаризацию.</aside></div>
+<main hidden><button style="float:right;padding:14px 6px;margin-left:6px" onclick="sessionStorage.removeItem('nuar');location.reload()">Выйти</button><nav class="line"><button>Внести</button><button>Записи</button><button>Итоги</button></nav>
+<h1></h1><div id="filters" class="line"><button>Все</button><button>Товары</button><button>ПФ</button></div>
+<input type="search" placeholder="Название или код" id="search"><aside id="count"></aside><section></section><footer></footer></main>
+<div id="msg"></div>
+<dialog><form><div class="line"><b id="label"></b><button type="button" onclick="dlg.close()">✕</button></div><div class="line"><input id="amount" inputmode="decimal" placeholder="Количество" required><select id="unit"></select></div><aside id="err"></aside><button class="primary">Сохранить</button></form></dialog>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><script>
+const $=s=>document.querySelector(s),tg=window.Telegram?.WebApp,dlg=$('dialog'),a=$('#amount'),unit=$('#unit')
+tg?.ready();tg?.expand();if(tg?.isVersionAtLeast?.('6.9')){tg.setHeaderColor('#ffffff');tg.setBackgroundColor('#ffffff')}
+let state,items,page=0,filter='',entry,timer,seq=0
+function note(t){clearTimeout(timer);$('#msg').textContent=t;timer=setTimeout(()=>$('#msg').textContent='',4500)}
+async function call(p){
+ let res=await fetch('https://abktfjptrvbkqjobpdbi.supabase.co/functions/v1/nuar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...p,...auth})})
+ if(!res.ok)throw Error(({403:'Проверь код доступа.',409:'Данные изменились. Обновите записи.',400:'Проверьте количество и единицу.'})[res.status]||'Ошибка сервера')
+ return p.action==='export'?res.blob():res.json()
+}
+async function refresh(){
+ let n=++seq
+ try{let s=await call({init:!items});if(n!==seq)return
+ if(s.items)items=s.items
+ let changed=JSON.stringify({...s,items:null})!==JSON.stringify(state)
+ state={...s,items:null}
+ $('#login').hidden=true;$('main').hidden=false;$('#date').textContent=s.day?(s.day+' · '+(s.closed?'Закрыто':'Открыто')):'Нет пересчёта'
+ if(changed)draw()
+ }catch(e){$('#date').textContent='Проверь вход';note(e.message);if($('main').hidden)auth=null}
+}
+function btn(parent,title,fn,cls=''){let b=document.createElement('button');b.textContent=title;b.onclick=fn;b.className=cls;parent.append(b);return b}
+function draw(){
+ let list=$('section'),footer=$('footer'),s=state
+ list.replaceChildren();footer.replaceChildren()
+ document.querySelectorAll('nav button').forEach((b,i)=>{b.hidden=i===2&&!s.admin;b.className=i===page?'active':'';b.onclick=()=>{page=i;$('#search').value='';filter='';draw()}})
+ document.querySelectorAll('#filters button').forEach((b,i)=>{let f=['','T','P'][i];b.className=f===filter?'active':'';b.onclick=()=>{filter=f;draw()}})
+ $('h1').textContent=['Что взвесили?',s.admin?'Журнал кухни':'Мои записи','Общие остатки'][page]
+ let totals={}
+ for(let x of s.rows)totals[x.k]=(totals[x.k]||0)+x.q
+ let rows=page===1?s.rows:Object.keys(items).filter(k=>!page||totals[k]).map(k=>({k,q:page?totals[k]:0}))
+ let norm=x=>x.toLowerCase().replaceAll('ё','е')
+ rows=rows.filter(({k})=>k.startsWith(filter)&&norm($('#search').value).trim().split(/\s+/).every(w=>norm(items[k][0]+' '+k.slice(1)).includes(w)))
+ $('#count').textContent='Найдено '+rows.length+(s.closed?' · Ввод закрыт':'')
+ if(s.admin&&(page===2||s.closed)){
+ btn(footer,s.closed?'Начать инвентаризацию':'Завершить инвентаризацию',async()=>{if(confirm('Подтвердить действие?'))try{await call({action:s.closed?'open':'close',r:s.r});await refresh()}catch(e){note(e.message)}},'primary')
+ if(s.r){let sel=document.createElement('select');s.history.forEach(x=>sel.add(new Option(x.day+' №'+x.id,x.id)));footer.append(sel)
+ btn(footer,'Скачать бланки',async()=>{try{let blob=await call({action:'export',r:s.r,target:+sel.value}),l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download='NUAR-'+sel.value+'.zip';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),60000)}catch(e){note(e.message)}})}
+ $('h1').after(footer)
+ }
+ for(let x of rows){
+ let [name,u]=items[x.k],editable=!s.closed&&(!page||x.mine)
+ let b=btn(list,name+(x.q?' · '+(x.q/1000).toLocaleString('ru')+' '+u:''),()=>{if(editable)edit(x)},'row')
+ if(editable&&!page)b.classList.add('add');let sub=document.createElement('small');sub.textContent=(x.k[0]==='T'?'Товар':'ПФ')+' · '+x.k.slice(1)+' · '+u+(x.name?' · '+x.name:'')+(x.mine&&editable?' · Исправить':'');b.append(sub)
+ }
+}
+function edit(x){
+ let [name,u]=items[x.k]
+ entry={action:'save',r:state.r,k:x.k,id:x.id||crypto.randomUUID(),rev:x.rev}
+ $('#label').textContent=name;$('#err').textContent=x.id?'Введите 0, чтобы убрать запись':''
+ unit.replaceChildren();unit.add(new Option(u,'1'));if(['кг','л'].includes(u))unit.add(new Option(u==='кг'?'г':'мл','1000'))
+ a.value=x.id?x.q/1000:'';dlg.showModal();a.focus();a.select()
+}
+$('form').onsubmit=async e=>{
+ e.preventDefault();let b=$('form .primary'),v=a.value.trim().replace(',','.')
+ if(b.disabled)return
+ if(!/^\d{1,6}(\.\d{1,3})?$/.test(v)||(+unit.value===1000&&!Number.isInteger(+v))||(!+v&&entry.rev===undefined)){ $('#err').textContent='Проверьте количество';return}
+ if(!+v&&!confirm('Убрать запись?'))return
+ b.disabled=true
+ try{await call({...entry,q:String(+v/+unit.value)});dlg.close();$('#search').value='';note('Сохранено');await refresh();draw();window.scrollTo(0,0)}catch(e){$('#err').textContent=e.message}finally{b.disabled=false}
+}
+let auth=null
+$('#search').oninput=draw
+async function enter(){
+ let name=$('#person').value.trim(),code=$('#pass').value.trim()
+ if(!name||!code)return note('Введи имя и код')
+ let device=localStorage.getItem('nuar-id')||crypto.randomUUID()
+ localStorage.setItem('nuar-id',device)
+ auth={name,code,device}
+ $('#enter').disabled=true;$('#date').textContent='Подключение…'
+ await refresh()
+ $('#enter').disabled=false
+ if(auth){sessionStorage.setItem('nuar',JSON.stringify(auth));$('#pass').value=''}
+}
+$('#enter').onclick=enter
+$('#pass').onkeydown=e=>{if(e.key==='Enter')enter()}
+if(sessionStorage.getItem('nuar')){auth=JSON.parse(sessionStorage.getItem('nuar'));refresh()}
+setInterval(()=>{if(auth&&!document.hidden&&!dlg.open&&!$('main').hidden)refresh()},12000)
+</script></html>
