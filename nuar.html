@@ -61,8 +61,27 @@ function draw(){
  $('#count').textContent='Найдено '+rows.length+(s.closed?' · Ввод закрыт':'')
  if(s.admin&&(page===2||s.closed)){
  btn(footer,s.closed?'Начать инвентаризацию':'Завершить инвентаризацию',async()=>{if(confirm('Подтвердить действие?'))try{await call({action:s.closed?'open':'close',r:s.r});await refresh()}catch(e){note(e.message)}},'primary')
- if(s.r){let sel=document.createElement('select');s.history.forEach(x=>sel.add(new Option(x.day+' №'+x.id,x.id)));footer.append(sel)
- btn(footer,'Скачать бланки',async()=>{try{let blob=await call({action:'export',r:s.r,target:+sel.value}),l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download='NUAR-'+sel.value+'.zip';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),60000)}catch(e){note(e.message)}})}
+ if(s.r){let sel=document.createElement('select');s.history.forEach(x=>sel.add(new Option(x.day+' №'+x.id,x.id)));sel.style='width:100%;max-width:100%;margin-bottom:8px';footer.append('Выбери пересчёт',sel)
+ let fallback=document.createElement('div')
+ sel.onchange=()=>fallback.replaceChildren()
+ for(let ext of ['xls','docx']){
+ let title=ext==='xls'?'Товары · XLS':'Заготовки · DOCX'
+ let button=btn(footer,title,async()=>{
+ let id=+sel.value
+ button.disabled=true;fallback.replaceChildren()
+ try{
+ let {url}=await call({action:'file',r:s.r,target:id,ext})
+ let file='NUAR_'+id+'_'+(ext==='xls'?'Goods.xls':'PF.docx')
+ let link=document.createElement('a');link.href=url;link.download=file;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Скачать '+title+' №'+id;link.style='display:block;padding:14px;color:black'
+ fallback.append(link)
+ if(tg?.isVersionAtLeast?.('8.0')&&tg.downloadFile){try{tg.downloadFile({url,file_name:file});return}catch{}}
+ if(tg?.initData){tg.openLink(url);return}
+ link.click()
+ }catch(e){note(e.message)}finally{button.disabled=false}
+ },'primary')
+ }
+ footer.append(fallback)
+ }
  if(page===2)btn(footer,'Подключить Telegram',async()=>{if(confirm('Обновить имя, описание, команды, кнопку и вебхук @refhubbbot?'))try{note((await call({action:'telegram'})).message)}catch{note('Проверь токен и повтори подключение')}})
  $('main h1').after(footer)
  }
