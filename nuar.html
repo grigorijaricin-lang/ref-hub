@@ -15,7 +15,7 @@ input,select{background:#f5f5f5;border:1px solid #eee;border-radius:12px;accent-
 section{border-top:1px solid #ddd;border-radius:0}.row{position:relative;padding:16px 42px 16px 0;border-color:#e6e6e6;line-height:1.3}
 .row small{font-size:12px}.add:after{content:'+';position:absolute;right:2px;top:50%;transform:translateY(-50%);font:22px/32px Arial;text-align:center;width:32px;border-radius:50%;background:#f3f3f3}
 dialog{color:black;padding:22px}dialog::backdrop{background:#0007}#amount{font-size:24px}#err{color:#222}footer button{border:1px solid #ccc}
-body{padding-top:calc(22px + var(--tg-content-safe-area-inset-top,0px) + var(--tg-safe-area-inset-top,0px))}footer .primary{font-size:17px}</style>
+body{padding-top:calc(22px + var(--tg-content-safe-area-inset-top,0px) + var(--tg-safe-area-inset-top,0px))}footer .primary{font-size:17px}#details{max-height:78dvh;overflow:auto;overflow-wrap:anywhere}#details .line{padding:12px 0;border-bottom:1px solid #ddd}#details strong{white-space:nowrap;font-variant-numeric:tabular-nums}#details h2{margin:12px 0 4px}#details .selected{background:#eee}#details button{min-height:44px}.detailrow:after{content:'›';position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:23px}</style>
 <header>NUAR <small>INVENTORY</small><aside id="date">Вход</aside></header>
 <button hidden class="primary" id="retry" onclick="refresh()">Повторить подключение</button><div id="login"><h1>Инвентаризация</h1>
 <label>Имя или псевдоним<input id="person" maxlength="32" autocomplete="off"></label>
@@ -25,7 +25,7 @@ body{padding-top:calc(22px + var(--tg-content-safe-area-inset-top,0px) + var(--t
 <h1></h1><div id="filters" class="line"><button>Все</button><button>Товары</button><button>ПФ</button></div>
 <input type="search" placeholder="Название или код" id="search"><aside id="count"></aside><section></section><footer></footer></main>
 <div id="msg"></div>
-<dialog><form><div class="line"><b id="label"></b><button type="button" onclick="dlg.close()">✕</button></div><div class="line"><input id="amount" inputmode="decimal" placeholder="Количество" required><select id="unit"></select></div><aside id="err"></aside><button class="primary">Сохранить</button></form></dialog>
+<dialog><form><div class="line"><b id="label"></b><button type="button" onclick="dlg.close()">✕</button></div><div class="line"><input id="amount" inputmode="decimal" placeholder="Количество" required><select id="unit"></select></div><aside id="err"></aside><button class="primary">Сохранить</button></form></dialog><dialog id="details" aria-labelledby="productTitle"></dialog>
 <script src="https://telegram.org/js/telegram-web-app.js"></script><script>
 const $=s=>document.querySelector(s),tg=window.Telegram?.WebApp,dlg=$('dialog'),a=$('#amount'),unit=$('#unit')
 try{tg?.ready();tg?.expand();tg?.disableVerticalSwipes?.()}catch{};if(tg?.isVersionAtLeast?.('6.9')){tg.setHeaderColor('#ffffff');tg.setBackgroundColor('#ffffff')}
@@ -49,7 +49,7 @@ async function refresh(){
  let changed=JSON.stringify({...s,items:null})!==JSON.stringify(state)
  state={...s,items:null}
  $('#login').hidden=true;$('main').hidden=false;$('#date').textContent=s.day?(s.day+' · '+(s.closed?'Закрыто':'Открыто')):'Нет пересчёта'
- if(changed)draw()
+ if(changed){draw();if(details.open){if(reportRound===state.r)report(reportKey,reportRow);else details.close()}}
  if(!restored){restored=true;restore()}
  }catch(e){if(n!==seq)return
  $('#date').textContent='Нет связи';note(e.message)
@@ -97,9 +97,35 @@ function draw(){
  }
  for(let x of rows){
  let [name,u]=items[x.k],editable=!s.closed&&(!page||x.mine)
- let b=btn(list,name+(x.q?' · '+(x.q/1000).toLocaleString('ru')+' '+u:''),()=>{if(editable)edit(x)},'row')
- if(editable&&!page)b.classList.add('add');let sub=document.createElement('small');sub.textContent=(x.k[0]==='T'?'Товар':'ПФ')+' · '+x.k.slice(1)+' · '+u+(x.name?' · '+x.name:'')+(x.mine&&editable?' · Исправить':'');b.append(sub)
+ let b=btn(list,name+(x.q?' · '+(x.q/1000).toLocaleString('ru')+' '+u:''),()=>{if(s.admin&&page)report(x.k,page===1?x:null);else if(editable)edit(x)},'row')
+ if(s.admin&&page)b.classList.add('detailrow');if(editable&&!page)b.classList.add('add');let sub=document.createElement('small');sub.textContent=(x.k[0]==='T'?'Товар':'ПФ')+' · '+x.k.slice(1)+' · '+u+(x.mine&&editable?' · Исправить':'');b.append(sub)
  }
+}
+const details=$('#details')
+let reportKey,reportRound,reportRow
+function report(k,selected){
+ if(!state.admin)return
+ reportKey=k;reportRound=state.r;reportRow=selected
+ const [name,u]=items[k],rows=state.rows.filter(x=>x.k===k)
+ const fmt=q=>(q/1000).toLocaleString('ru-RU')+' '+u
+ details.replaceChildren()
+ function el(parent,tag,text,cls=''){let n=document.createElement(tag);n.className=cls;n.textContent=text;parent.append(n);return n}
+ const head=el(details,'div','','line')
+ el(head,'small',(k[0]==='T'?'Товар':'ПФ')+' · '+k.slice(1)+' · Пересчёт №'+state.r)
+ btn(head,'Закрыть',()=>details.close())
+ el(details,'h2',name).id='productTitle'
+ const total=el(details,'div','','line')
+ el(total,'b','Всего');el(total,'strong',fmt(rows.reduce((q,x)=>q+x.q,0)))
+ el(details,'p','Кто добавил · сначала новые записи')
+ for(const x of rows){
+ let match=x.id===selected?.id
+ let line=el(details,'div','',match?'line selected':'line')
+ let author=el(line,'div',x.name||'Без имени')
+ if(match||x.rev)el(author,'small',(match?'Выбранная запись':'')+(match&&x.rev?' · ':'')+(x.rev?'Исправлено':'')).style.display='block'
+ el(line,'strong',fmt(x.q))
+ if(match&&x.mine&&!state.closed)btn(details,'Исправить мою запись',()=>{details.close();edit(x)},'primary')
+ }
+ if(!details.open)details.showModal()
 }
 function edit(x){
  let [name,u]=items[x.k]
@@ -107,6 +133,10 @@ function edit(x){
  $('#label').textContent=name;$('#err').textContent=x.id?'Введите 0, чтобы убрать запись':''
  unit.replaceChildren();unit.add(new Option(u,'1'));if(['кг','л'].includes(u))unit.add(new Option(u==='кг'?'г':'мл','1000'))
  a.value=x.id?x.q/1000:'';dlg.showModal();a.focus();a.select();remember()
+ let prev=$('#showReport');if(prev)prev.remove()
+ if(state.admin&&state.rows.some(t=>t.k===x.k)){
+ let link=btn(dlg,'Кто добавил',()=>report(x.k,null));link.id='showReport'
+ }
 }
 $('form').onsubmit=async e=>{
  e.preventDefault();let b=$('form .primary'),v=a.value.trim().replace(',','.')
