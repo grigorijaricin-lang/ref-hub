@@ -76,14 +76,14 @@ function draw(){
  let fallback=document.createElement('div')
  if(s.history.some(x=>x.id===selectedRound))sel.value=String(selectedRound)
  sel.onchange=()=>{selectedRound=+sel.value;fallback.replaceChildren()}
- for(let ext of ['xls','docx']){
- let title=ext==='xls'?'Товары · XLS':'Заготовки · DOCX'
+ for(let ext of ['goods','docx']){
+ let title=ext==='goods'?'Товары · DOCX':'Заготовки · DOCX'
  let button=btn(footer,title,async()=>{
  let id=+sel.value
  button.disabled=true;fallback.replaceChildren()
  try{
  let {url}=await call({action:'file',r:s.r,target:id,ext})
- let file='NUAR_'+id+'_'+(ext==='xls'?'Goods.xls':'PF.docx')
+ let file='NUAR_'+id+'_'+(ext==='goods'?'Goods.docx':'PF.docx')
  let link=document.createElement('a');link.href=url;link.download=file;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Скачать '+title+' №'+id;link.style='display:block;padding:14px;color:black'
  fallback.append(link)
  if(tg?.isVersionAtLeast?.('8.0')&&tg.downloadFile){try{tg.downloadFile({url,file_name:file});return}catch{}}
